@@ -18,7 +18,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(override=True)
 
 from .analyzer import AnalysisResult, analyze_batch
 from .config import BRIEFING_CONFIG

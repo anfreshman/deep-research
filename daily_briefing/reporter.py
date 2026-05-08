@@ -20,13 +20,13 @@ logger = logging.getLogger(__name__)
 
 TEMPLATES_DIR = Path(__file__).parent / "templates"
 
-TREND_SUMMARY_PROMPT = """Based on the following technology posts analyzed today, write a brief trend observation (3-5 sentences) in Chinese.
-Focus on emerging patterns, notable shifts, and cross-cutting themes.
+TREND_SUMMARY_PROMPT = """根据今天分析的以下技术帖子，写一段简短的趋势观察（3-5句话），用中文。
+关注新兴趋势、值得注意的变化、以及跨领域的共同主题。
 
-Posts analyzed:
+今日分析的内容:
 {posts_summary}
 
-Write the trend observation directly, no preamble:"""
+直接写趋势观察，不要前言:"""
 
 
 class ReportGenerator:

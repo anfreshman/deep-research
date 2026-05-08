@@ -34,21 +34,23 @@ class AnalysisResult:
     error: str = ""
 
 
-EXTRACTION_PROMPT = """Based on the following research report about a tech post/paper, extract structured information.
+EXTRACTION_PROMPT = """根据以下关于一篇技术帖子/论文的研究报告，提取结构化信息。
 
-Original post title: {title}
-Original post source: {source}
-Domain: {domain}
+重要：summary 和 key_findings 必须使用中文填写。tech_tags 可以用英文。
 
-Research report:
+原始标题: {title}
+来源: {source}
+领域: {domain}
+
+研究报告:
 {report}
 
-Respond ONLY with valid JSON:
+仅返回合法 JSON，summary 和 key_findings 必须是中文：
 {{
-    "value_score": <1-10 integer, how valuable/impactful this content is>,
-    "summary": "<2-3 sentence summary of the core value proposition>",
-    "key_findings": ["<finding 1>", "<finding 2>", "<finding 3>"],
-    "tech_tags": ["<tag1>", "<tag2>", "<tag3>"]
+    "value_score": <1-10 整数，内容的价值/影响力评分>,
+    "summary": "<2-3句中文，总结核心价值>",
+    "key_findings": ["<中文发现1>", "<中文发现2>", "<中文发现3>"],
+    "tech_tags": ["<英文标签1>", "<英文标签2>", "<英文标签3>"]
 }}
 """
 
@@ -154,12 +156,12 @@ async def analyze_batch(
 
 def _build_research_query(post: PostItem, domain: str) -> str:
     """Build a research query tailored to the post content and domain."""
-    base_query = f"深度分析以下内容的技术创新点、实际应用价值和行业影响: {post.title}"
+    base_query = f"深度分析以下内容的技术创新点、实际应用价值和行业影响: {post.title}。请务必使用中文撰写分析报告。"
 
     if post.source == "arxiv":
         return (
             f"{base_query}\n\n"
-            f"这是一篇学术论文。请重点分析：\n"
+            f"这是一篇学术论文。请用中文重点分析：\n"
             f"1. 提出了什么新方法/理论\n"
             f"2. 相比现有方案的优势\n"
             f"3. 实际应用场景和潜力\n"
@@ -168,7 +170,7 @@ def _build_research_query(post: PostItem, domain: str) -> str:
     elif post.source == "github_trending":
         return (
             f"{base_query}\n\n"
-            f"这是一个开源项目。请重点分析：\n"
+            f"这是一个开源项目。请用中文重点分析：\n"
             f"1. 解决了什么问题\n"
             f"2. 技术架构和实现亮点\n"
             f"3. 与同类项目的对比\n"
@@ -177,7 +179,7 @@ def _build_research_query(post: PostItem, domain: str) -> str:
     else:
         return (
             f"{base_query}\n\n"
-            f"请从以下角度深度分析：\n"
+            f"请用中文从以下角度深度分析：\n"
             f"1. 核心技术创新点\n"
             f"2. 解决的实际问题\n"
             f"3. 对{domain}领域的影响\n"
